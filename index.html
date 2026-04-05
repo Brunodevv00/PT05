@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Junior Personal Trainer – Transforme Seu Corpo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ─── MOBILE OTIMIZADO ──────────────────────────────────── */
+    @media (max-width: 768px) {
+
+      /* Geral */
+      .section { padding: 52px 0; }
+      .container { padding: 0 16px; }
+      .section-title { font-size: 36px; }
+      .section-sub { font-size: 15px; margin-bottom: 32px; }
+
+      /* Hero */
+      .hero { min-height: 100svh; padding-top: 70px; padding-bottom: 40px; }
+      .hero__title { font-size: 52px; line-height: .92; margin-bottom: 18px; }
+      .hero__desc { font-size: 15px; margin-bottom: 28px; }
+      .hero__eyebrow { font-size: 11px; margin-bottom: 16px; }
+      .hero__cta { flex-direction: column; gap: 10px; }
+      .hero__cta .btn { width: 100%; justify-content: center; padding: 14px 20px; font-size: 15px; }
+      .hero__stats { gap: 24px; margin-top: 40px; flex-wrap: wrap; }
+      .stat__num { font-size: 38px; }
+      .stat__label { font-size: 12px; }
+
+      /* Sobre */
+      .about__grid { grid-template-columns: 1fr; gap: 32px; }
+      .about__img { aspect-ratio: unset !important; width: 100%; height: 380px; object-fit: cover; object-position: center top; }
+      .about__badge { bottom: -12px; right: 8px; font-size: 16px; padding: 12px 16px; }
+      .about__img-wrap { margin-bottom: 20px; }
+      .credentials { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .cred { padding: 12px 14px; }
+      .cred__title { font-size: 13px; }
+      .cred__desc { font-size: 11px; }
+
+      /* Serviços */
+      .services__grid { grid-template-columns: 1fr; gap: 14px; }
+      .service-card { padding: 22px 18px; }
+      .service-card__icon { font-size: 30px; margin-bottom: 12px; }
+      .service-card__title { font-size: 17px; }
+      .service-card__desc { font-size: 14px; }
+      .benefits { padding: 28px 18px; margin-top: 40px; }
+      .benefits__title { font-size: 28px; margin-bottom: 20px; }
+      .benefits__list { grid-template-columns: 1fr; gap: 12px; }
+      .benefits__list li { font-size: 14px; }
+
+      /* Antes & Depois */
+      .ba__grid { grid-template-columns: 1fr; gap: 20px; }
+      .ba-card__images { grid-template-columns: 1fr !important; }
+      .ba-card__images .ba-card__side img { height: auto !important; width: 100% !important; object-fit: contain !important; object-position: center center !important; background: #111; }
+
+      /* Depoimentos */
+      .testimonials__grid { grid-template-columns: 1fr; gap: 14px; }
+      .tcard { padding: 22px 18px; }
+      .tcard__text { font-size: 14px; }
+
+      /* Planos */
+      .plans__grid { grid-template-columns: 1fr !important; max-width: 100% !important; gap: 20px; }
+      .plan-card { padding: 28px 20px; }
+      .plan-price { font-size: 52px; }
+      .plan-features li { font-size: 14px; padding: 8px 0; }
+      .plan-card--featured { margin-top: 10px; }
+
+      /* Botões */
+      .btn { font-size: 15px; padding: 14px 20px; }
+
+      /* Footer */
+      .footer__grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer__bottom { flex-direction: column; gap: 10px; text-align: center; font-size: 12px; }
+      .footer { padding: 40px 0 24px; }
+
+      /* Modal */
+      .modal { padding: 28px 18px; margin: 12px; border-radius: 16px; }
+      .modal__title { font-size: 28px; }
+
+      /* CTA final */
+      .cta-final h2 { font-size: 42px !important; }
+
+      /* WhatsApp float */
+      .wa-float { width: 54px; height: 54px; font-size: 26px; bottom: 20px; right: 16px; }
+    }
+
+    @media (max-width: 400px) {
+      .hero__title { font-size: 42px; }
+      .credentials { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ──────────────────────────────────────────────── -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="#home" class="nav__logo">JUNIOR<span>.</span>PT</a>
+      <ul class="nav__links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#consultoria">Consultoria</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#planos">Planos</a></li>
+      </ul>
+      <a href="#planos" class="btn btn-primary nav__cta" style="padding:12px 24px;font-size:14px;">Começar agora</a>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre" onclick="toggleMenu()">Sobre</a>
+  <a href="#consultoria" onclick="toggleMenu()">Consultoria</a>
+  <a href="#resultados" onclick="toggleMenu()">Resultados</a>
+  <a href="#depoimentos" onclick="toggleMenu()">Depoimentos</a>
+  <a href="#planos" onclick="toggleMenu()">Planos</a>
+  <a href="#planos" class="btn btn-primary" onclick="toggleMenu()">Começar agora</a>
+</div>
+
+<!-- ─── HERO ──────────────────────────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero__bg"></div>
+  <div class="hero__grain"></div>
+  <div class="container">
+    <div class="hero__content">
+      <div class="hero__eyebrow">Personal Trainer Profissional</div>
+      <h1 class="hero__title">
+        TRANSFORME<br>SEU <em>CORPO</em><br>DE VERDADE
+      </h1>
+      <p class="hero__desc">
+        Acompanhamento personalizado, treinos eficientes e suporte completo para você alcançar os resultados que sempre sonhou — Com ciência e dedicação.
+      </p>
+      <div class="hero__cta">
+        <a href="#planos" class="btn btn-primary">🚀 Começar agora</a>
+        <a href="#resultados" class="btn btn-outline">Ver resultados</a>
+      </div>
+      <div class="hero__stats">
+        <div>
+          <div class="stat__num">+<span>200</span></div>
+          <div class="stat__label">Alunos transformados</div>
+        </div>
+        <div>
+          <div class="stat__num"><span>3</span>+</div>
+          <div class="stat__label">Anos de experiência</div>
+        </div>
+        <div>
+          <div class="stat__num"><span>98</span>%</div>
+          <div class="stat__label">Satisfação dos clientes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SOBRE ─────────────────────────────────────────────────── -->
+<section class="section section--dark" id="sobre">
+  <div class="container">
+    <div class="about__grid reveal">
+      <div class="about__img-wrap">
+        <img src="WhatsApp Image 2026-03-29 at 19.45.53.jpeg" alt="Junior Personal Trainer" class="about__img" />
+        <div class="about__badge">CREF<br>CERTIFICADO<br>✓</div>
+      </div>
+      <div class="about__text">
+        <span class="tag">Sobre o Junior</span>
+        <h2 class="section-title">QUEM É O<br>SEU PERSONAL?</h2>
+        <div class="divider"></div>
+        <p>Sou o <strong>Junior</strong>, personal trainer certificado com mais de <strong>3 anos de experiência</strong> ajudando pessoas a transformarem seus corpos e vidas através do treinamento inteligente e personalizado.</p>
+        <p>Minha missão é simples: fazer você alcançar seus objetivos de forma segura, eficiente e sustentável — seja emagrecer, ganhar massa, melhorar a saúde ou aumentar o desempenho.</p>
+        <p>Com mais de <strong>200 alunos transformados</strong> e uma metodologia própria baseada em ciência do exercício, eu não vendo promessas vazias — eu entrego <strong>resultados reais</strong>.</p>
+        <div class="credentials">
+          <div class="cred">
+            <div class="cred__icon">🎓</div>
+            <div class="cred__title">Formação</div>
+            <div class="cred__desc">Educação Física</div>
+          </div>
+          <div class="cred">
+            <div class="cred__icon">🏆</div>
+            <div class="cred__title">CREF Ativo</div>
+            <div class="cred__desc">Registro profissional regularizado</div>
+          </div>
+          <div class="cred">
+            <div class="cred__icon">📱</div>
+            <div class="cred__title">Suporte Total</div>
+            <div class="cred__desc">Atendimento via WhatsApp</div>
+          </div>
+          <div class="cred">
+            <div class="cred__icon">🔬</div>
+            <div class="cred__title">Método Científico</div>
+            <div class="cred__desc">Periodização e evidências</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONSULTORIA ────────────────────────────────────────────── -->
+<section class="section" id="consultoria">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag tag--orange">O que você recebe</span>
+      <h2 class="section-title">CONSULTORIA<br>COMPLETA</h2>
+      <div class="divider divider--orange"></div>
+      <p class="section-sub">Tudo que você precisa para alcançar resultados reais, com acompanhamento profissional em cada etapa.</p>
+    </div>
+    <div class="services__grid reveal">
+      <div class="service-card">
+        <div class="service-card__icon">💪</div>
+        <div class="service-card__title">Treino Personalizado</div>
+        <div class="service-card__desc">Planilha de treino desenvolvida exclusivamente para seu biótipo, objetivo e nível de condicionamento. Atualizada periodicamente.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-card__icon">📊</div>
+        <div class="service-card__title">Acompanhamento Semanal</div>
+        <div class="service-card__desc">Checkins regulares para monitorar sua evolução, ajustar cargas e garantir que você está no caminho certo.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-card__icon">📱</div>
+        <div class="service-card__title">Suporte no WhatsApp</div>
+        <div class="service-card__desc">Tire dúvidas, mande vídeos dos exercícios e receba feedback em tempo real — sempre com o Junior do seu lado.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-card__icon">🎥</div>
+        <div class="service-card__title">Vídeos de Execução</div>
+        <div class="service-card__desc">Biblioteca de vídeos demonstrando a execução correta de cada exercício para maximizar resultados e evitar lesões.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-card__icon">📈</div>
+        <div class="service-card__title">Avaliação de Progresso</div>
+        <div class="service-card__desc">Acompanhamento de medidas, fotos e desempenho para você visualizar e celebrar cada conquista ao longo da jornada.</div>
+      </div>
+    </div>
+    <div class="benefits reveal">
+      <div class="benefits__title">✅ RESULTADOS QUE VOCÊ VAI ALCANÇAR</div>
+      <ul class="benefits__list">
+        <li>Perda de gordura corporal de forma saudável</li>
+        <li>Ganho de massa muscular definida</li>
+        <li>Mais disposição e energia no dia a dia</li>
+        <li>Melhora da postura e mobilidade</li>
+        <li>Treinos eficientes mesmo com pouco tempo</li>
+        <li>Autoestima elevada e confiança renovada</li>
+        <li>Hábitos saudáveis para a vida toda</li>
+        <li>Acompanhamento profissional dedicado</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ANTES & DEPOIS ────────────────────────────────────────── -->
+<section class="section section--darker" id="resultados">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto 56px;">
+      <span class="tag">Antes & Depois</span>
+      <h2 class="section-title">RESULTADOS<br>REAIS</h2>
+      <div class="divider" style="margin:0 auto 24px;"></div>
+      <p style="color:var(--muted);">Transformações reais de alunos que confiaram no processo e colheram os frutos do esforço e dedicação.</p>
+    </div>
+    <div class="ba__grid reveal">
+      <div class="ba-card">
+        <div class="ba-card__images">
+          <div class="ba-card__side">
+            <img src="3.jpeg" alt="Antes" style="width:100%; height:480px; object-fit:cover; object-position:center top;" />
+            <div class="ba-card__label ba-card__label--before">ANTES</div>
+          </div>
+          <div class="ba-card__side">
+            <img src="2.jpeg" alt="Depois" style="width:100%; height:480px; object-fit:cover; object-position:center top;" />
+            <div class="ba-card__label ba-card__label--after">DEPOIS</div>
+          </div>
+        </div>
+        <div class="ba-card__info">
+          <div class="ba-card__name">Aluna</div>
+          <div class="ba-card__result">💪 Definição e perda de gordura</div>
+          <div class="ba-card__quote">"O treino do Junior mudou minha vida!"</div>
+        </div>
+      </div>
+      <div class="ba-card">
+        <div class="ba-card__images">
+          <div class="ba-card__side">
+            <img src="4.jpeg" alt="Antes" style="width:100%; height:480px; object-fit:cover; object-position:center top;" />
+            <div class="ba-card__label ba-card__label--before">JULHO 49kg</div>
+          </div>
+          <div class="ba-card__side">
+            <img src="5.jpeg" alt="Depois" style="width:100%; height:480px; object-fit:cover; object-position:center top;" />
+            <div class="ba-card__label ba-card__label--after">JANEIRO 60kg</div>
+          </div>
+        </div>
+        <div class="ba-card__info">
+          <div class="ba-card__name">Aluna</div>
+          <div class="ba-card__result">⚡ Ganhou massa muscular</div>
+          <div class="ba-card__quote">"Suporte do Junior foi essencial em cada etapa!"</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 48px;" class="reveal">
+      <a href="#planos" class="btn btn-primary">Quero minha transformação →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DEPOIMENTOS ───────────────────────────────────────────── -->
+<section class="section section--dark" id="depoimentos">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto 56px;">
+      <span class="tag">Depoimentos</span>
+      <h2 class="section-title">O QUE DIZEM<br>MEUS ALUNOS</h2>
+      <div class="divider" style="margin:0 auto;"></div>
+    </div>
+    <div class="testimonials__grid reveal">
+      <div class="tcard">
+        <div class="tcard__quote">"</div>
+        <div class="tcard__stars">★★★★★</div>
+        <p class="tcard__text">O Junior é um profissional incrível! O acompanhamento personalizado fez toda diferença. Perdi 15kg e ganhei uma qualidade de vida que não tinha mais. Recomendo demais!</p>
+        <div class="tcard__author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=70" alt="Lucas" class="tcard__avatar" />
+          <div>
+            <div class="tcard__name">Lucas Ferreira</div>
+            <div class="tcard__result">Perdeu 15kg em 3 meses</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard__quote">"</div>
+        <div class="tcard__stars">★★★★★</div>
+        <p class="tcard__text">Nunca tive resultado treinando sozinha. Com o Junior aprendi que treino inteligente + acompanhamento é o segredo. Minha autoestima está nas alturas!</p>
+        <div class="tcard__author">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=70" alt="Mariana" class="tcard__avatar" />
+          <div>
+            <div class="tcard__name">Mariana Costa</div>
+            <div class="tcard__result">Ganhou definição e confiança</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard__quote">"</div>
+        <div class="tcard__stars">★★★★★</div>
+        <p class="tcard__text">Melhor investimento que fiz na minha vida. O suporte via WhatsApp é top, tiro dúvidas a qualquer hora. Recomendo para todo mundo que quer resultado de verdade.</p>
+        <div class="tcard__author">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=70" alt="Pedro" class="tcard__avatar" />
+          <div>
+            <div class="tcard__name">Pedro Alves</div>
+            <div class="tcard__result">+8kg de massa muscular</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard__quote">"</div>
+        <div class="tcard__stars">★★★★★</div>
+        <p class="tcard__text">Após a gravidez, estava sem saber por onde começar. O Junior montou um treino perfeito para a minha realidade. Em 5 meses voltei ao meu peso ideal!</p>
+        <div class="tcard__author">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=70" alt="Juliana" class="tcard__avatar" />
+          <div>
+            <div class="tcard__name">Juliana Reis</div>
+            <div class="tcard__result">Recuperação pós-parto incrível</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard__quote">"</div>
+        <div class="tcard__stars">★★★★★</div>
+        <p class="tcard__text">Treino há 6 meses com o Junior e os resultados são absurdos. Ganho de força, definição muscular e muito mais disposição. Método que funciona de verdade!</p>
+        <div class="tcard__author">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=70" alt="Diego" class="tcard__avatar" />
+          <div>
+            <div class="tcard__name">Diego Santos</div>
+            <div class="tcard__result">Força e definição total</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard__quote">"</div>
+        <div class="tcard__stars">★★★★★</div>
+        <p class="tcard__text">Tinha medo de academia, achava que não era para mim. O Junior me acolheu, ensinou tudo do zero e hoje sou apaixonada por treinar. Transformação completa!</p>
+        <div class="tcard__author">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=70" alt="Fernanda" class="tcard__avatar" />
+          <div>
+            <div class="tcard__name">Fernanda Lima</div>
+            <div class="tcard__result">Do zero à transformação</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PLANOS ──────────────────────────────────────────────────── -->
+<section class="section" id="planos">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto 56px;">
+      <span class="tag tag--orange">Planos e Preços</span>
+      <h2 class="section-title">ESCOLHA SEU<br>PLANO</h2>
+      <div class="divider divider--orange" style="margin:0 auto 16px;"></div>
+      <p style="color:var(--muted);">Invista em você. Cada plano foi desenhado para diferentes objetivos e necessidades. Todos com suporte completo.</p>
+    </div>
+    <div class="plans__grid reveal" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); max-width: 780px; margin: 0 auto;">
+      <div class="plan-card">
+        <div class="plan-name">3x por Semana</div>
+        <div class="plan-price"><small>R$</small> 300</div>
+        <div class="plan-period">por mês · 12 treinos/mês</div>
+        <ul class="plan-features">
+          <li>3 treinos semanais presenciais</li>
+          <li>Treino personalizado para seu objetivo</li>
+          <li>Correção de postura e execução</li>
+          <li>Acompanhamento de evolução</li>
+          <li>Suporte via WhatsApp</li>
+        </ul>
+        <a href="javascript:void(0)" class="btn btn-outline" style="width:100%;justify-content:center;" onclick="abrirModal('Plano 3x por Semana','R$ 300,00','https://mpago.la/1sUz62m')">
+          Começar agora →
+        </a>
+      </div>
+      <div class="plan-card plan-card--featured">
+        <div class="plan-badge">🔥 Resultado máximo</div>
+        <div class="plan-name" style="color:var(--green)">5x por Semana</div>
+        <div class="plan-price"><small>R$</small> 500</div>
+        <div class="plan-period">por mês · 20 treinos/mês</div>
+        <ul class="plan-features">
+          <li>5 treinos semanais presenciais</li>
+          <li>Treino 100% personalizado</li>
+          <li>Correção de postura e execução</li>
+          <li>Acompanhamento de evolução</li>
+          <li>Suporte prioritário via WhatsApp</li>
+          <li>Evolução acelerada e consistente</li>
+        </ul>
+        <a href="javascript:void(0)" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="abrirModal('Plano 5x por Semana','R$ 500,00','https://mpago.la/2Ja1fKx')">
+          Quero este plano →
+        </a>
+      </div>
+    </div>
+    <div class="reveal" style="margin-top:56px; text-align:center; padding:40px; background:var(--surface); border-radius:16px; border:1px solid var(--border);">
+      <div style="font-size:52px; margin-bottom:12px;">🛡️</div>
+      <h3 style="font-family:'Bebas Neue',sans-serif; font-size:32px; color:var(--white); margin-bottom:10px;">GARANTIA DE 7 DIAS</h3>
+      <p style="color:var(--muted); max-width:480px; margin:0 auto;">Se nos primeiros 7 dias você não ficar satisfeito com o material e o atendimento, devolvemos 100% do seu dinheiro. Sem burocracia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA FINAL ──────────────────────────────────────────────── -->
+<section style="padding:80px 0; background: linear-gradient(135deg, #0d1f0a, #0a0a0a); border-top:1px solid var(--green-dim); border-bottom:1px solid var(--green-dim);">
+  <div class="container" style="text-align:center;">
+    <div class="reveal">
+      <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(42px,7vw,90px); color:var(--white); line-height:.95; margin-bottom:20px;">
+        SUA <span style="color:var(--green)">TRANSFORMAÇÃO</span><br>COMEÇA HOJE
+      </h2>
+      <p style="color:var(--muted); font-size:18px; max-width:500px; margin:0 auto 36px;">
+        Pare de adiar. Cada dia que passa é um dia a menos para você ser quem sempre quis ser. Dê o primeiro passo agora.
+      </p>
+      <a href="#planos" class="btn btn-primary" style="font-size:20px; padding:20px 48px;">
+        🚀 Quero começar agora
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">JUNIOR<span>.</span>PT</div>
+        <p class="footer__desc">Personal trainer certificado dedicado a transformar corpos e vidas com acompanhamento profissional, ciência e muita dedicação.</p>
+        <div class="footer__socials">
+          <a href="#" class="social-btn" title="Instagram">📸</a>
+          <a href="#" class="social-btn" title="TikTok">🎵</a>
+          <a href="#" class="social-btn" title="YouTube">▶️</a>
+          <a href="https://wa.me/5575988432994" class="social-btn" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__heading">Links</div>
+        <ul class="footer__links">
+          <li><a href="#sobre">Sobre o Junior</a></li>
+          <li><a href="#consultoria">Consultoria</a></li>
+          <li><a href="#resultados">Resultados</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#planos">Planos e Preços</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__heading">Suporte</div>
+        <ul class="footer__links">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Termos de Uso</a></li>
+          <li><a href="#">Garantia</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__heading">Contato</div>
+        <ul class="footer__links">
+          <li><a href="https://wa.me/5575988432994">📱 WhatsApp</a></li>
+          <li><a href="#">📧 Email</a></li>
+          <li><a href="#">📍 Localização</a></li>
+        </ul>
+        <div style="margin-top:20px; padding:16px; background:var(--surface); border-radius:10px; border:1px solid var(--border);">
+          <div style="font-size:12px; color:var(--muted); margin-bottom:4px; letter-spacing:.5px; text-transform:uppercase;">Atendimento</div>
+          <div style="font-size:14px; color:var(--white);">Seg–Sex: 8h às 20h</div>
+          <div style="font-size:14px; color:var(--white);">Sáb: 8h às 14h</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 Junior Personal Trainer · Todos os direitos reservados</span>
+      <span style="display:flex;align-items:center;gap:6px;">Feito com ❤️ para quem quer <span style="color:var(--green)">resultados reais</span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── WHATSAPP FLUTUANTE ─────────────────────────────────────── -->
+<a href="https://wa.me/5575988432994?text=Olá%20Junior!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20consultoria!"
+   class="wa-float" target="_blank" title="Falar com o Junior">
+  <span class="wa-tooltip">Falar com o Junior</span>
+  💬
+</a>
+
+<!-- ─── MODAL DE PAGAMENTO ────────────────────────────────────── -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal">
+    <button class="modal__close" onclick="closeModal()">✕</button>
+    <div id="paymentContent"></div>
+  </div>
+</div>
+
+<!-- ─── SCRIPTS ───────────────────────────────────────────────── -->
+<script src="script.js"></script>
+<script>
+  const WA = '5575988432994';
+  let planoAtual = '';
+
+  /* Abre modal com opções de pagamento */
+  function abrirModal(nome, preco, link) {
+    planoAtual = `${nome} - ${preco}`;
+    localStorage.setItem('plano_comprado', planoAtual);
+
+    const msg = encodeURIComponent(`Olá Junior! Acabei de pagar o ${planoAtual} e estou pronto para começar! 🚀`);
+
+    document.getElementById('paymentContent').innerHTML = `
+      <h2 class="modal__title">FINALIZAR COMPRA</h2>
+      <p class="modal__sub">Você está adquirindo a consultoria do Junior Personal Trainer.</p>
+      <div class="modal__plan-info">
+        <div>
+          <div class="modal__plan-name">${nome}</div>
+          <div style="font-size:12px;color:var(--muted);">Clique abaixo para pagar</div>
+        </div>
+        <div class="modal__plan-price">${preco}</div>
+      </div>
+
+      <!-- Botão ir pro MP -->
+      <a href="${link}" target="_blank"
+         class="btn btn-primary"
+         style="width:100%;justify-content:center;font-size:18px;padding:18px;display:flex;margin-bottom:16px;">
+        🔒 Ir para o pagamento →
+      </a>
+
+      <div style="height:1px;background:var(--border);margin:20px 0;"></div>
+
+      <!-- Botão já paguei -->
+      <p style="text-align:center;color:var(--muted);font-size:14px;margin-bottom:14px;">Já realizou o pagamento?</p>
+      <a href="https://wa.me/${WA}?text=${msg}" target="_blank"
+         class="btn btn-outline"
+         style="width:100%;justify-content:center;display:flex;gap:10px;">
+        ✅ Já paguei — Ir para o WhatsApp
+      </a>
+
+      <div class="payment-notice" style="margin-top:16px;">🔒 Pagamento seguro pelo Mercado Pago · PIX e Cartão</div>
+    `;
+
+    document.getElementById('payModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('payModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('payModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  /* Ao voltar do Mercado Pago após pagamento por cartão */
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const status = params.get('status') || params.get('collection_status');
+    const plano  = localStorage.getItem('plano_comprado') || 'consultoria';
+
+    if (status === 'approved') {
+      localStorage.removeItem('plano_comprado');
+      const msg = encodeURIComponent(`Olá Junior! Acabei de pagar o ${plano} e estou pronto para começar! 🚀`);
+
+      document.body.insertAdjacentHTML('beforeend', `
+        <div id="telaAprovado" style="position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;">
+          <div style="background:#1c1c1c;border:2px solid #39ff14;border-radius:20px;padding:48px 36px;max-width:480px;width:100%;text-align:center;">
+            <div style="font-size:80px;margin-bottom:16px;">✅</div>
+            <h2 style="font-family:'Bebas Neue',sans-serif;font-size:48px;color:#39ff14;margin-bottom:12px;">PAGAMENTO APROVADO!</h2>
+            <p style="color:#888;font-size:16px;margin-bottom:32px;">Seu pagamento foi confirmado! Clique abaixo para falar com o Junior e começar sua transformação.</p>
+            <a href="https://wa.me/${WA}?text=${msg}" target="_blank"
+               style="display:flex;align-items:center;justify-content:center;gap:10px;background:#39ff14;color:#000;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;letter-spacing:1px;text-transform:uppercase;padding:20px 32px;border-radius:8px;text-decoration:none;margin-bottom:16px;">
+              💬 Falar com o Junior →
+            </a>
+            <p style="color:#555;font-size:13px;">Redirecionando em <span id="contador">5</span>s</p>
+          </div>
+        </div>
+      `);
+
+      let seg = 5;
+      const timer = setInterval(() => {
+        seg--;
+        const el = document.getElementById('contador');
+        if (el) el.innerText = seg;
+        if (seg <= 0) {
+          clearInterval(timer);
+          window.open(`https://wa.me/${WA}?text=${msg}`, '_blank');
+        }
+      }, 1000);
+
+    } else if (status === 'failure') {
+      document.body.insertAdjacentHTML('beforeend', `
+        <div style="position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;">
+          <div style="background:#1c1c1c;border:2px solid #ff4444;border-radius:20px;padding:48px 36px;max-width:480px;width:100%;text-align:center;">
+            <div style="font-size:80px;margin-bottom:16px;">❌</div>
+            <h2 style="font-family:'Bebas Neue',sans-serif;font-size:42px;color:#ff4444;margin-bottom:12px;">PAGAMENTO RECUSADO</h2>
+            <p style="color:#888;margin-bottom:28px;">Houve um problema com seu pagamento. Tente novamente.</p>
+            <a href="#planos" onclick="this.closest('div[style]').remove()"
+               style="display:flex;align-items:center;justify-content:center;background:#39ff14;color:#000;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;text-transform:uppercase;padding:16px 32px;border-radius:8px;text-decoration:none;">
+              Tentar novamente
+            </a>
+          </div>
+        </div>
+      `);
+    }
+  });
+</script>
+
+
+
+</body>
+</html>
